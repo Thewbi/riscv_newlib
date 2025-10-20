@@ -10,6 +10,14 @@ git clone https://github.com/riscvarchive/riscv-newlib
 cd /c/Users/lapto/dev/riscv/riscv-newlib
 ```
 
+You should check which branches are available inside the newlib repository.
+By default, the main-branch is the default branch and git will put you on 
+the main-branch. The main-branch is not always the most current version of the
+library. I changed to another branch which contained the latest version of the
+riscv newlib. This latest branch was NOT the main branch! So either stick with
+main or change to the latest branch, whichever you decide to do the compilation
+steps hopefully work on every branch.
+
 2. Install MSYS2 64 bit and open the MSYS2 console so that you have access to the linux command line
 utilities that are used by the Makefile of the libc/newlib build system.
 
@@ -68,7 +76,7 @@ configure is a preparation to the build step.
 
 NOTE: the --target command has to match the tools installed on your system.
 e.g. if you are using the toolchain from https://github.com/xpack-dev-tools/riscv-none-elf-gcc-xpack,
-the specify --target as --target=riscv-none-elf because the generated Makefile will the call the 
+then specify --target as --target=riscv-none-elf because the generated Makefile will the call the 
 tools with correct name such as riscv-none-elf-ar, riscv-none-elf-as and riscv-none-elf-cc
 
 ```
@@ -116,7 +124,11 @@ DOCDIR =
 9. Build
 
 If you want to build the entire library from scratch again, rename or delete the folder 
+
+```
 C:\Users\lapto\dev\riscv\riscv32-unknown-elf\riscv-none-elf
+```
+
 If you keep the older folder, the Makefile build system is smart and it checks if object files
 need to be rebuild or if they are younger than the source files and need not be rebuild.
 
