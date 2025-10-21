@@ -100,6 +100,19 @@ CFLAGS_FOR_TARGET = -g -O2 -Wno-implicit-function-declaration -Wno-int-conversio
 CXXFLAGS_FOR_TARGET = -g -O2 -Wno-implicit-function-declaration -Wno-int-conversion
 ```
 
+Some code in the newlib codebase is available in two options. The two options are separated by defines.
+If you define the symbol PREFER_SIZE_OVER_SPEED you get simpler implementations that use less instructions but
+are not as sophisticated and fast as the larger, faster option.
+
+For me, I had more success simulating the smaller, less fast code! for some reason the faster option did 
+not produce correct results in all situations for me. If you want to compile the slower code, define the 
+PREFER_SIZE_OVER_SPEED symbol. You can define the symbol using the compiler option  -DPREFER_SIZE_OVER_SPEED.
+
+```
+CFLAGS_FOR_TARGET = -g -O2 -Wno-implicit-function-declaration -Wno-int-conversion -DPREFER_SIZE_OVER_SPEED
+CXXFLAGS_FOR_TARGET = -g -O2 -Wno-implicit-function-declaration -Wno-int-conversion -DPREFER_SIZE_OVER_SPEED
+```
+
 8. Disable documentation
 
 The build system contains a step where it builds html, dvi and pdf documentation files for newlib.
@@ -133,12 +146,10 @@ If you keep the older folder, the Makefile build system is smart and it checks i
 need to be rebuild or if they are younger than the source files and need not be rebuild.
 
 ```
+PATH=/c/Users/lapto/Downloads/xpack-riscv-none-elf-gcc-14.2.0-3-win32-x64/xpack-riscv-none-elf-gcc-14.2.0-3/bin:$PATH
+cd /c/Users/lapto/dev/riscv/riscv32-unknown-elf
 make
 ```
-
-
-
-
 
 10. Building an Application using the compiled newlib
 
@@ -155,12 +166,16 @@ int main() {
 Compiling
 
 ```
+PATH=/c/Users/lapto/Downloads/xpack-riscv-none-elf-gcc-14.2.0-3-win32-x64/xpack-riscv-none-elf-gcc-14.2.0-3/bin:$PATH
+cd /c/Users/lapto/dev/riscv/libc_test
 /c/Users/lapto/Downloads/xpack-riscv-none-elf-gcc-14.2.0-3-win32-x64/xpack-riscv-none-elf-gcc-14.2.0-3/bin/riscv-none-elf-gcc.exe -O0 -march=rv32im -mabi=ilp32 -ffreestanding -I"/c/Users/lapto/dev/riscv/riscv-newlib/newlib/libc/include" -L"/c/Users/lapto/dev/riscv/riscv32-unknown-elf/riscv-none-elf/newlib" -l:libc.a main.c
 ```
 
 Looking at the generated code:
 
 ```
+PATH=/c/Users/lapto/Downloads/xpack-riscv-none-elf-gcc-14.2.0-3-win32-x64/xpack-riscv-none-elf-gcc-14.2.0-3/bin:$PATH
+cd /c/Users/lapto/dev/riscv/libc_test
 /c/Users/lapto/Downloads/xpack-riscv-none-elf-gcc-14.2.0-3-win32-x64/xpack-riscv-none-elf-gcc-14.2.0-3/bin/riscv-none-elf-objdump --disassemble a.out > mapfile.disasm
 ```
 
